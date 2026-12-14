@@ -9,7 +9,7 @@
 # Packages ----------------------------------------------------------------
 
 pacman::p_load("purrr", "furrr", "future", "tidyverse",
-               "rvest", "curl") #rvest and curl help us talk to websites
+               "rvest") #rvest and curl help us talk to websites
 
 # preamble ----------------------------------------------------------------
 

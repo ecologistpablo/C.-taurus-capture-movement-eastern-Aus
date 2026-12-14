@@ -124,4 +124,5 @@ res_stats <- mean_residency %>%
     sd_days = round(sd(mean_days_present),1),
     .groups = "drop")
 
-res_stats
+print(res_stats, n =100)
+

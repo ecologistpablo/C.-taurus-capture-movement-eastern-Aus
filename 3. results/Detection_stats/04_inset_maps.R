@@ -77,7 +77,6 @@ plot_location_map <- function(df, location_name, aus_shp, topo, buffer = 0.3,
     coord_sf(xlim = bbox$xlim, ylim = bbox$ylim, expand = FALSE) +
     labs(title = title) +
     theme_bw() +
-    annotation_scale(location = "br") +
     annotation_north_arrow(style = north_arrow_nautical, location = north_loc) +
     theme(plot.title = element_text(hjust = 0.5))
 }

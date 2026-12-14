@@ -4,6 +4,7 @@
 # helpers -----------------------------------------------------------------
 
 library(tidyverse)
+library(viridis)
 rm(list=ls())
 setwd("~/Documents/USC/Honours/R/data")
 dat <- read_rds("Inputs/260329_det_enviro_complete.rds")
@@ -11,11 +12,11 @@ dat <- read_rds("Inputs/260329_det_enviro_complete.rds")
 # munging -----------------------------------------------------------------
 location_levels <- c("Wide Bay", "Sunshine Coast", "North Stradbroke Island",
                      "Gold Coast", "Ballina", "Evans Head", "Yamba", "Coffs Harbour",
-                     "Port Macquarie", "Hawks Nest", "Sydney", "Illawarra")
+                     "Port Macquarie", "Forster", "Hawks Nest", "Sydney", "Illawarra")
 
-#lvls <- c("Illawarra", "Sydney", "Hawks Nest", "Port Macquarie", "Coffs Harbour",
-          "Yamba", "Evans Head", "Ballina", "Gold Coast", "North Stradbroke Island",
-         "Sunshine Coast", "Wide Bay")
+# lvls <- c("Illawarra", "Sydney", "Hawks Nest", "Port Macquarie", "Coffs Harbour",
+#           "Yamba", "Evans Head", "Ballina", "Gold Coast", "North Stradbroke Island",
+#          "Sunshine Coast", "Wide Bay")
 
 dat1 <- dat %>%
   filter(location %in% location_levels) %>%
@@ -33,23 +34,22 @@ str(dat1)
 # sst ---------------------------------------------------------------------
 
 # Plot
-sst <- 
-  ggplot(dat1, (aes(x = location, y = sst, fill = location)) +
-  #geom_smooth(aes(group = sex), method = "lm", colour = "red", se = T, alpha = 0.3) +
+sst <- ggplot(dat1, (aes(x = location, y = sst, fill = location))) +
   geom_violin(width = 1, position = position_dodge(0.7), alpha = 0.1) +
   geom_boxplot(width = 0.15, position = position_dodge(0.7), color = "black",
                alpha = 1.0, size = 0.7) +
-  scale_fill_viridis_d(direction = -1) +
+  #scale_fill_viridis_d(direction = -1) +
+  scico::scale_fill_scico_d(palette = 'lajolla', direction = -1)+
   theme_bw()+ 
     labs(x = NULL, y = "Sea Surface Temperature (C°)")+
   theme(legend.position = "right",
         axis.text.x = element_text(angle = 45, hjust = 1, size = 10)) +
-  facet_wrap(~sex, ncol = 1)
+  facet_wrap(~sex, ncol =1)
 
 sst
 
 #save
-ggsave(path = "Outputs/Graphs/final/detections", "260608_raw_sst.png",
+ggsave(path = "Outputs/Graphs/Publication_figures", "Supp_figure6_detection_sst_260810.pdf",
        plot = sst, width = 12, height = 10) #in inches because gg weird
 
 
@@ -92,7 +92,7 @@ a3 <-
   geom_boxplot(width = 0.5, position = position_dodge(0.7), colour = "black",
                alpha = 0.5) +
   scale_fill_viridis_d(direction = -1) +
-  labs(x = "Eastward (negative) - Westward (positive) current anomaly", y = NULL)+
+  labs(x = "Westward (negative) - Eastward (positive) current anomaly", y = NULL)+
   theme_bw()+
   facet_wrap(~sex) +
   scale_y_discrete(limits = rev) +
@@ -121,7 +121,7 @@ anomalies <- ggpubr::ggarrange(a1, a2, a3, a4,
 plot(anomalies)
 
 #save
-ggsave(path = "Outputs/Graphs/final/detections", "260608_movement_anomaly.pdf",
+ggsave(path = "Outputs/Graphs/final/detections", "260618_movement_anomaly.pdf",
        plot = anomalies, width = 12, height = 12) #in inches because gg weird
 
 # Lunar Illumination ------------------------------------------------------

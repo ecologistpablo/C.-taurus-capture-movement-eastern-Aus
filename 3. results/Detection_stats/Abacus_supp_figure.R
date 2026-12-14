@@ -26,17 +26,17 @@ dat1 <- dat %>%
   
 # Plotting
 a <- 
-  ggplot(dat1, aes(x = date, y = location, colour = tag_id)) +
-  geom_point(aes(size = num_det), alpha = 0.5) + 
+  ggplot(dat1, aes(x = date, y = location)) +
+  geom_point(aes(size = num_det), alpha = 0.3) + 
   theme_bw() +
-  labs(x = NULL, y = NULL, colour = "Transmitter ID", size = "Number of Detections") +
-  scico::scale_color_scico_d(palette = "lajolla")+
+  labs(x = NULL, y = NULL, size = "Number of Detections") +
+  #scico::scale_color_scico_d(palette = "lajolla")+
   #scale_colour_viridis_d(direction = -1) +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y", limits = as.Date(c("2012-05-01", "2025-12-31")))  
 
 a
 
 #save
-ggsave(path = "outputs/Graphs/Final/detections", "260604_abacus.png",
-       plot = a, width = 10, height = 8) #in inches because gg weird
+ggsave(path = "outputs/Graphs/Publication_figures/", "Supp_figure4_abacus_260810.pdf",
+       plot = a, width = 10, height = 7) #in inches because gg weird
 

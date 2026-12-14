@@ -14,12 +14,15 @@
 pacman::p_load("tidyverse", 'tictoc')
 rm(list=ls()) 
 setwd("~/Documents/USC/Honours/R/data")
-dat <- read_rds("Inputs/260323_step3.rds")
+dat <- read_rds("Inputs/260406_step3.rds")
 
 dat1 <- dat %>% 
   select(-receiver_name) %>% 
-  filter(if_all(everything(), ~ !is.na(.))) # remove NAs and their entire row
+  filter(if_all(everything(), ~ !is.na(.))) %>%  # remove NAs and their entire row
+  mutate(date = as_date(datetime)) %>% 
+  distinct(date, tag_id, station_name, location, .keep_all = T)
 
+write_rds(dat1, file = "Inputs/260628_topology_eg_dat.rds" )
 anyNA(dat1) # needs to be false
 str(dat1)
 # tag id = character

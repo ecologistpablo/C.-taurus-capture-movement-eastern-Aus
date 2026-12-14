@@ -10,7 +10,7 @@ dat <- read_rds("Inputs/260329_det_enviro_complete.rds")
 
 table <- dat %>% 
   filter(presence == 1,
-         !location %in% c("Moreton Island", "Forster",
+         !location %in% c("Moreton Island",
                           "Central Coast", "Naroomba", "Merimbula")) %>% 
   group_by(location, sex) %>% 
   summarise(num_movements = n(),
@@ -27,4 +27,4 @@ table1 <- table %>%
     `Distance ± SD` = sprintf("%.1f ± %.1f km", mean_distance, sd_distance),
     `Days ± SD` = sprintf("%.1f ± %.1f", mean_days, sd_days))
 
-table1
+print(table1, n=100)

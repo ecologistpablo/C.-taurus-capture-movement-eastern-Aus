@@ -3,7 +3,7 @@
 rm(list=ls())
 #bring and clean data environment
 setwd("~/Documents/USC/Honours/R/data")
-pacman::p_load(tidyverse, ggspatial, tidyterra, terra, sf, sp)
+pacman::p_load(tidyverse, ggspatial, tidyterra, terra, sf, sp, rnaturalearth)
 dat <- read_rds("Inputs/260329_det_enviro_complete.rds") %>% 
   filter(presence == 1)
 #Aus <- st_read("Australia_shp/AUS_2021_AUST_GDA94.shp") # the best resolution, but wont load in PDF or illustrator... too bigg....
